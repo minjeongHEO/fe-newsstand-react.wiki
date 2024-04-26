@@ -19,42 +19,35 @@ React 공식 문서에 따르면, useEffect의 클린업 함수는 동기적으�
 
 ```js
 useEffect(async () => {
-    setError(undefined);
-    let name = '';
-    if (type === 'headline') name = 'headlineData';
-    if (type === 'press') name = 'pressData';
-    const filePath = `data/${name}.json`;
+    const newsData = await fetchNewsData({ type: 'news' });
+    setNewsData(newsData);
+}, [tabType]);
+```
 
-    try {
-        const result = await fetch(filePath);
-        if (!result.ok) throw new Error(`HTTP Error, status:${result.status}`);
-        const newsData = result.json();
-        setNewsData(newsData);
-    } catch (error) {
-        setError(`Fetch Error: ${error.message}`);
-    }
-    return console.log('clean up');
-}, []);
+or
+
+```js
+const initializeData = async () => {
+    const newsData = await fetchNewsData({ type: 'news' });
+    setNewsData(newsData);
+};
+
+useEffect(() => {
+    initializeData();
+}, [tabType]);
 ```
 
 🔽
 
 ```js
 useEffect(() => {
-    setError(undefined);
-    let name = '';
-    if (type === 'headline') name = 'headlineData';
-    if (type === 'press') name = 'pressData';
-    const filePath = `data/${name}.json`;
+    const initializeData = async () => {
+        const newsData = await fetchNewsData({ type: 'news' });
+        setNewsData(newsData);
+    };
 
-    fetch(filePath)
-        .then((res) => {
-            if (!res.ok) throw new Error(`HTTP Error, status:${res.status}`);
-            return res.json();
-        })
-        .then((data) => setNewsData(data))
-        .catch((e) => setError(`Fetch Error: ${e.message}`));
-}, []);
+    initializeData(); 
+}, [tabType]);
 ```
 
 하지만, useEffect 내부에서 async 함수를 호출하는 방법은 사용할 수 있다.  
