@@ -78,7 +78,7 @@ ref속성을 태그에 넣고
 
 useRef와 ref 속성
 
-     <br>
+<br/>
 
 ### ✒ 해체 할당 시 alias 사용하기
 
@@ -92,7 +92,7 @@ entry.contentBoxSize[0] 객체에서 inlineSize와 blockSize 속성을 해체하
 각각 width와 height라는 이름의 변수로 저장할 수 있다.  
 이 방식을 사용하면 inlineSize와 blockSize를 width와 height로 간단히 참조할 수 있다.
 
-   <br>
+   <br/>
 
 ### ✒ Expected static flag was missing 🚨Error
 
